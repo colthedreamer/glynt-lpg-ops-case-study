@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GLYNT LPG OPS · Coltart Sithole</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./ledger.js"></script><script defer src="./demo.js"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="https://github.com/colthedreamer" aria-label="Coltart Sithole on GitHub"><svg width="31" height="30" viewBox="0 0 31 30" aria-hidden="true"><path fill="#ff713e" d="M1 29V16l7-4v17zm10 0V9l7-4v24zm10 0V4l7-4v29z"/></svg>GLYNT <span>LPG OPS</span></a>
+<a class="source" href="https://github.com/colthedreamer/glynt-lpg-ops-case-study">View on GitHub ↗</a>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div class="eyebrow">Engineering case study &nbsp; / &nbsp; Coltart Sithole</div>
+<h1>Did that sale go through?</h1>
+<p>A cashier records a refill. The connection drops before the till gets a reply. Follow the receipt through a retry and a reversal to see what happens to stock and cash.</p>
+</section>
+<noscript>Enable JavaScript for the interactive example, or read the walkthrough on GitHub.</noscript>
+<section class="demo" aria-label="Interactive sale walkthrough">
+<div class="ticket">
+<div class="row label"><strong>Sample receipt</strong><span>DEMO-01</span></div>
+<h2>7.50 kg refill</h2>
+<div class="row sub"><span>Unit price</span><span>R36.00 / kg</span></div>
+<div class="split"><div class="row"><span>Cash</span><b>R90.00</b></div><div class="row"><span>Card</span><b>R180.00</b></div></div>
+<div class="row total"><strong>Total</strong><strong>R270.00</strong></div>
+<div class="ticketfoot"><span class="dot"></span> Synthetic data · Local simulation</div>
+</div>
+<div class="control">
+<div class="row label"><span>Station balances</span><button id="reset" type="button">↺ &nbsp;Reset</button></div>
+<div class="metrics">
+<div><label for="mass">Stock on hand</label><output id="mass">120.00 kg</output></div>
+<div><label for="cash">Expected cash</label><output id="cash">R250.00</output></div>
+<div><label for="card">Card total</label><output id="card">R0.00</output></div>
+</div>
+<div class="steps" aria-hidden="true"><span class="on">01 &nbsp;Open</span><span>02 &nbsp;Sale</span><span>03 &nbsp;Retry</span><span>04 &nbsp;Reversal</span></div>
+<div class="feedback" role="status" aria-live="polite" aria-atomic="true"><h3 id="title">Start with the opening float</h3><p id="detail">The drawer has R250.00. Of the R270.00 sale, only the R90.00 paid in cash should enter the drawer.</p></div>
+<div class="row action"><button id="advance" type="button"><span id="cta">Post sale</span> <span aria-hidden="true">→</span></button><span id="count">0 ledger entries</span></div>
+</div></section>
+<section class="journal">
+<div class="row"><h2>Movement history</h2><span class="muted">Changes only</span></div>
+<div class="scroll"><table><thead><tr><th>Entry</th><th>Stock</th><th>Cash</th><th>Card</th></tr></thead>
+<tbody id="rows"><tr><td colspan="4">Post the sale to see its first entry.</td></tr></tbody></table></div>
+</section>
+<section class="story">
+<div><div class="eyebrow">Design decision</div><h2>A retry is still the same sale.</h2></div>
+<div><p>I used a single receipt reference to connect the stock movement and the payment split. If the same request arrives again, the example recognises it. If the quantity changes under the same reference, the example rejects it.</p><p>A reversal adds a second entry with the original quantities in the opposite direction. That leaves an explanation for the next person checking the till.</p>
+<p class="muted">I built this small model for the portfolio. It runs in memory with invented figures. It has no connection to any depot, payment service or weighing hardware.</p></div>
+</section>
+</main>
+<footer class="wrap row"><a href="https://github.com/colthedreamer">Coltart Sithole ↗</a><a href="https://github.com/colthedreamer/lpg-scale-hardware">See the scale electronics ↗</a></footer>
+</body></html>

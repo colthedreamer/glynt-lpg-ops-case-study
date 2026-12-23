@@ -1,0 +1,14 @@
+/*
+!/.gitignore
+!/README.md
+!/demo-preview.png
+!/docs/
+!/tests/
+/docs/*
+!/docs/index.html
+!/docs/ledger.js
+!/docs/demo.js
+!/docs/style.css
+!/docs/.nojekyll
+/tests/*
+!/tests/ledger.test.js
